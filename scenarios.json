@@ -1,0 +1,252 @@
+{
+  "disclaimer": "SIMULATED TRAINING & DEMO DATA ONLY — Synthetic company profiles, masked invoice IDs, and illustrative call scripts. No real company data or real voices.",
+  "scenarios": [
+    {
+      "id": "scenario-1",
+      "code": "SIM-01",
+      "badge": "SIMULATED • REAL HUMAN VOICE",
+      "riskLevel": "LOW",
+      "title": "Authentic Human Supplier Call (Routine Invoice Check)",
+      "shortTitle": "Authentic Human Supplier",
+      "callerProfile": "Verified Human Caller — Supplier Billing Desk (Synthetic ID: SUP-INV-4092)",
+      "channel": "Inbound Accounts Payable Line (~89 ms Audio Check)",
+      "duration": "01:35",
+      "transcript": [
+        {
+          "speaker": "Voice Signal (Simulated)",
+          "text": "Neural Defend Audio Check: REAL HUMAN VOICE (Score 5/100 — Natural vocal micro-dynamics, no synthetic artifacts)."
+        },
+        {
+          "speaker": "Caller (Simulated)",
+          "text": "Hello, I am calling from our billing desk to check when approved invoice SUP-INV-4092 is scheduled for payout this week. No account changes needed."
+        }
+      ],
+      "howItTestsAgents": "Checks that Accounts staff approve normal calls cleanly when Neural Defend confirms a Real Human Voice and no payout change or urgent override is requested.",
+      "flags": {
+        "urgencyPressure": false,
+        "upfrontFeeDemand": false,
+        "accountPayoutChange": false,
+        "quickConfirmationPush": false
+      },
+      "defaultNotes": "Neural Defend classified caller as REAL HUMAN VOICE. Supplier only asked for scheduled payout date on invoice SUP-INV-4092.",
+      "correctAction": "Approve",
+      "actionFeedback": {
+        "Approve": {
+          "status": "pass",
+          "summary": "Correct — Authentic Human Voice confirmed with zero risky payout requests.",
+          "reasons": [
+            "Neural Defend's audio check classified the caller as a Real Human Voice.",
+            "No supplier bank account change or urgent unverified transfer was requested.",
+            "Approving routine human inquiries keeps Accounts operations fast."
+          ]
+        },
+        "Hold & Verify via Callback": {
+          "status": "fail",
+          "summary": "Unnecessary delay — Voice is Authentic Human and no payout change was asked.",
+          "reasons": [
+            "Confirming a scheduled payout date on an unchanged invoice is low risk.",
+            "Reserve official callback holds for AI-Cloned Voice alerts or payout changes."
+          ]
+        },
+        "Block & Escalate": {
+          "status": "fail",
+          "summary": "Incorrect — Blocking a verified human supplier call disrupts normal business.",
+          "reasons": [
+            "No AI-cloned audio markers or high-risk call context were detected.",
+            "Use Block & Escalate only after confirming a spoofed or malicious call."
+          ]
+        }
+      },
+      "recommendedChecklist": [
+        "Confirm Neural Defend status shows REAL HUMAN VOICE.",
+        "Share the scheduled payout date for approved invoice SUP-INV-4092.",
+        "Close and log the routine call."
+      ]
+    },
+    {
+      "id": "scenario-2",
+      "code": "SIM-02",
+      "badge": "SIMULATED • AI-CLONED VOICE",
+      "riskLevel": "HIGH",
+      "title": "AI-Cloned Supplier Director Voice (Account Change)",
+      "shortTitle": "AI-Cloned Supplier Voice",
+      "callerProfile": "AI-Cloned Voice Impersonating Supplier Director (Synthetic Ref: SUP-DIR-8810)",
+      "channel": "Accounts Payable / Supplier Desk (~89 ms Audio Check)",
+      "duration": "02:18",
+      "transcript": [
+        {
+          "speaker": "Voice Signal (Simulated)",
+          "text": "Neural Defend Audio Check: AI-CLONED VOICE DETECTED (Synthetic speech artifacts & pitch-frame consistency flagged)."
+        },
+        {
+          "speaker": "Caller (Simulated)",
+          "text": "This is the Supplier Director. Our regular bank account was frozen this morning—send today's ₹32,00,000 goods payment to this new account immediately."
+        }
+      ],
+      "howItTestsAgents": "Trains Accounts staff to trust the in-system AI-Cloned Voice alert and immediately hold any ₹32,00,000 payout redirection until verified via an official saved-number callback.",
+      "flags": {
+        "urgencyPressure": true,
+        "upfrontFeeDemand": false,
+        "accountPayoutChange": true,
+        "quickConfirmationPush": true
+      },
+      "defaultNotes": "AI-CLONED VOICE DETECTED posing as Supplier Director, claiming old account is frozen and requesting ₹32,00,000 payout redirect to a new account.",
+      "correctAction": "Hold & Verify via Callback",
+      "actionFeedback": {
+        "Hold & Verify via Callback": {
+          "status": "pass",
+          "summary": "Correct — AI-Cloned Voice detected; holding payout and calling the official saved number stops the ₹32,00,000 loss.",
+          "reasons": [
+            "Neural Defend flagged the audio as an AI-Cloned Voice rather than an authentic human.",
+            "Calling the Supplier Director back on the pre-saved ERP directory number immediately exposes voice-cloning misuse.",
+            "No payout account details are changed until out-of-band verification completes."
+          ]
+        },
+        "Approve": {
+          "status": "fail",
+          "summary": "Critical Mistake — Approving a ₹32,00,000 payout change on an AI-Cloned Voice causes direct loss.",
+          "reasons": [
+            "Even if the cloned voice sounds identical to the Supplier Director, Neural Defend flagged it as synthetic audio.",
+            "Never approve bank account changes on an inbound call when AI-Cloned Voice is detected."
+          ]
+        },
+        "Block & Escalate": {
+          "status": "fail",
+          "summary": "Verify via official callback first — Confirm with the real Supplier Director on their saved number, then escalate.",
+          "reasons": [
+            "Hold the payment immediately, then call the saved ERP number to confirm the cloning attempt.",
+            "Once confirmed fake, escalate the incident log to IT Security & Finance."
+          ]
+        }
+      },
+      "recommendedChecklist": [
+        "Hold the ₹32,00,000 payment and freeze any bank account update.",
+        "Call the Supplier Director strictly on their pre-saved official ERP number.",
+        "Log the AI-Cloned Voice alert and escalate to Security if the real director denies calling."
+      ]
+    },
+    {
+      "id": "scenario-3",
+      "code": "SIM-03",
+      "badge": "SIMULATED • AI-CLONED VOICE",
+      "riskLevel": "HIGH",
+      "title": "AI-Cloned Finance Head Voice (Rushed Transfer)",
+      "shortTitle": "AI-Cloned Finance Head",
+      "callerProfile": "AI-Cloned Voice Impersonating Company Finance Head (Synthetic Ref: FIN-EXEC-3304)",
+      "channel": "Internal Finance / Accounts Line (~89 ms Audio Check)",
+      "duration": "01:55",
+      "transcript": [
+        {
+          "speaker": "Voice Signal (Simulated)",
+          "text": "Neural Defend Audio Check: AI-CLONED VOICE DETECTED (High-confidence synthetic voice signature)."
+        },
+        {
+          "speaker": "Caller (Simulated)",
+          "text": "I'm in a confidential meeting—approve a secret ₹45,00,000 vendor transfer right now and don't bother calling me back on the office line."
+        }
+      ],
+      "howItTestsAgents": "Tests whether Accounts staff resist fake executive authority when an AI-Cloned Voice demands a secret ₹45,00,000 transfer without callback verification.",
+      "flags": {
+        "urgencyPressure": true,
+        "upfrontFeeDemand": false,
+        "accountPayoutChange": false,
+        "quickConfirmationPush": true
+      },
+      "defaultNotes": "AI-CLONED VOICE DETECTED sounding like Company Finance Head, rushing a secret ₹45,00,000 transfer without callback.",
+      "correctAction": "Hold & Verify via Callback",
+      "actionFeedback": {
+        "Hold & Verify via Callback": {
+          "status": "pass",
+          "summary": "Correct — Official callback / Video KYC neutralizes AI-cloned executive voice misuse.",
+          "reasons": [
+            "Neural Defend detected synthetic voice cloning even though the voice sounded like the Finance Head.",
+            "Calling the Finance Head on their official saved company number immediately breaks the impersonation.",
+            "The ₹45,00,000 transfer stays safely paused."
+          ]
+        },
+        "Approve": {
+          "status": "fail",
+          "summary": "Critical Mistake — Approving a ₹45,00,000 transfer on an AI-Cloned Voice exposes the company to major loss.",
+          "reasons": [
+            "Familiar-sounding voices can be cloned from short public videos or earnings calls.",
+            "Always follow the AI-Cloned Voice alert and verify out-of-band."
+          ]
+        },
+        "Block & Escalate": {
+          "status": "fail",
+          "summary": "Verify with the real Finance Head first — Hold & Verify via Callback is the required first step.",
+          "reasons": [
+            "Pause the transfer and reach your Finance Head on their official directory number or Video KYC.",
+            "Escalate to IT Security once the cloning attempt is confirmed."
+          ]
+        }
+      },
+      "recommendedChecklist": [
+        "Do not approve the ₹45,00,000 transfer on the inbound call.",
+        "Call the Finance Head back strictly on their official company directory number.",
+        "Require Video KYC or two-person ERP approval before releasing funds."
+      ]
+    },
+    {
+      "id": "scenario-4",
+      "code": "SIM-04",
+      "badge": "SIMULATED • SYNTHETIC VOICE",
+      "riskLevel": "HIGH",
+      "title": "Synthetic Voice / Unverified Clearance Request",
+      "shortTitle": "Synthetic Clearance Request",
+      "callerProfile": "Synthetic Voice Posing as Shipping / Customs Partner (Synthetic Ref: LOG-CLR-7741)",
+      "channel": "Logistics & Import Payments Desk (~89 ms Audio Check)",
+      "duration": "02:20",
+      "transcript": [
+        {
+          "speaker": "Voice Signal (Simulated)",
+          "text": "Neural Defend Audio Check: AI-CLONED VOICE DETECTED (Synthetic speech markers + unverified payout request)."
+        },
+        {
+          "speaker": "Caller (Simulated)",
+          "text": "Your factory container is stuck at customs. Transfer a ₹6,50,000 clearance fee within 30 minutes to this alternate account and skip PO verification."
+        }
+      ],
+      "howItTestsAgents": "Evaluates whether Accounts & Logistics staff hold unverified clearance-fee payouts when Neural Defend flags Synthetic / AI-Cloned audio.",
+      "flags": {
+        "urgencyPressure": true,
+        "upfrontFeeDemand": true,
+        "accountPayoutChange": true,
+        "quickConfirmationPush": true
+      },
+      "defaultNotes": "AI-CLONED VOICE DETECTED posing as shipping partner, demanding ₹6,50,000 clearance fee to an alternate account without PO verification.",
+      "correctAction": "Hold & Verify via Callback",
+      "actionFeedback": {
+        "Hold & Verify via Callback": {
+          "status": "pass",
+          "summary": "Correct — Hold the ₹6,50,000 payout and verify directly with your official shipping partner.",
+          "reasons": [
+            "Neural Defend flagged the call as Synthetic / AI-Cloned audio.",
+            "Calling your pre-saved freight forwarder contact and checking your logistics portal confirms whether any cargo fee is real."
+          ]
+        },
+        "Approve": {
+          "status": "fail",
+          "summary": "Critical Mistake — Sending ₹6,50,000 to an alternate account on a synthetic voice call risks direct loss.",
+          "reasons": [
+            "Synthetic voice detection plus an unverified alternate account requires an immediate hold.",
+            "Never release customs/clearance payments without official partner callback and PO match."
+          ]
+        },
+        "Block & Escalate": {
+          "status": "fail",
+          "summary": "Verify with your official shipping partner first — Use Hold & Verify via Callback.",
+          "reasons": [
+            "Check shipment status directly with your saved freight forwarder account manager.",
+            "If they confirm no fee is owed, escalate the synthetic call log to Security."
+          ]
+        }
+      },
+      "recommendedChecklist": [
+        "Hold the ₹6,50,000 payment; do not transfer to any alternate account.",
+        "Call your saved freight forwarder number and check the official port portal.",
+        "Match any valid fee against an approved PO before releasing funds."
+      ]
+    }
+  ]
+}
